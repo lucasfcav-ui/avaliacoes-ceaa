@@ -802,17 +802,17 @@ const COLH=(tr,extra=[])=>({id:"colh-"+tr,date:"2027-02-23",tr,kind:"Colheita",t
 
 const ATIV=[
  // ---- semana atual (atrasadas de 07/12)
- {id:"132-28dae",date:"2026-12-09",tr:"SOLO",kind:"Avaliação",title:"28 DAE – estande, incidência, altura e raiz",atraso:"Atrasada de 07/12",
-  fields:[{k:"est",l:"Estande – plantas nas 2 linhas centrais",type:"num",u:"pl"},{k:"doe",l:"Plantas com tombamento/podridão (2 linhas centrais)",type:"num",u:"pl"},{k:"alt",l:"Altura – 5 plantas da bordadura",type:"num",u:"cm",n:5},{k:"nr",l:"Nota de raiz/colo – 5 plantas",type:"sel",o:S.raiz,n:5}],
+ {id:"132-28dae",date:"2026-12-10",tr:"SOLO",kind:"Avaliação",title:"28 DAE – estande, incidência, altura e raiz",atraso:"Atrasada de 07/12",
+  fields:[{k:"est",l:"Estande – plantas nas 2 linhas centrais",type:"num",u:"pl"},{k:"doe",l:"Plantas com tombamento/podridão (2 linhas centrais)",type:"num",u:"pl"},{k:"alt",l:"Altura – 2 plantas da bordadura",type:"num",u:"cm",n:2},{k:"nr",l:"Nota de raiz/colo – mesmas 2 plantas",type:"sel",o:S.raiz,n:2}],
   calc:[{l:"Incidência",u:"%",f:r=>r.est?r.doe/r.est*100:null,d:1}],
-  how:"Contar estande e plantas doentes nas 2 linhas centrais (8 m). Arrancar 5 plantas da bordadura: altura (cm) e nota de raiz/colo (escala 0–4 sugerida; o protocolo não define a escala)."},
- {id:"142-28dae",date:"2026-12-09",tr:"NEM",kind:"Avaliação",title:"28 DAE – altura e sintomas nas raízes",atraso:"Atrasada de 07/12",
-  fields:[{k:"alt",l:"Altura – 5 plantas da bordadura",type:"num",u:"cm",n:5},{k:"gal",l:"Índice de galhas (0–5) – 5 plantas",type:"sel",o:S.galhas,n:5},{k:"les",l:"Lesões nas raízes – 5 plantas",type:"sel",o:S.lesao,n:5,opt:1},{k:"cis",l:"Cistos visíveis",type:"chk",opt:1}],
-  how:"5 plantas da bordadura por parcela: altura do colo ao ápice; lavar as raízes e dar índice de galhas (Taylor & Sasser), lesões e presença de cistos."},
+  how:"Todas as 20 parcelas: estande e plantas doentes nas 2 linhas centrais (8 m); arrancar 2 plantas da bordadura e dar altura e nota de raiz/colo (escala 0–4 sugerida) por planta. Análise pela média das 2 plantas por parcela."},
+ {id:"142-28dae",date:"2026-12-10",tr:"NEM",kind:"Avaliação",title:"28 DAE – altura e sintomas nas raízes",atraso:"Atrasada de 07/12",
+  fields:[{k:"alt",l:"Altura – 2 plantas da bordadura",type:"num",u:"cm",n:2},{k:"gal",l:"Índice de galhas (0–5) – mesmas 2 plantas",type:"sel",o:S.galhas,n:2},{k:"les",l:"Lesões nas raízes – mesmas 2 plantas",type:"sel",o:S.lesao,n:2,opt:1},{k:"cis",l:"Cistos visíveis",type:"chk",opt:1}],
+  how:"Todas as 16 parcelas: 2 plantas da bordadura, nota por planta (altura, galhas Taylor & Sasser, lesões, cistos). Análise pela média das 2 plantas por parcela."},
  {id:"152-pseiva",date:"2026-12-09",tr:"F152",uset:"unitsL",kind:"Coleta",title:"P na seiva foliar por linha",
   fields:[{k:"p",l:"P na seiva",u:"mg/L",type:"num"},{k:"k",l:"K na seiva",u:"mg/L",type:"num",opt:1},{k:"no3",l:"NO₃ na seiva",u:"mg/L",type:"num",opt:1}],
   how:"Pode ser 09 ou 10/12. Folha recém-madura, mesma posição em todas as linhas; anotar o manejo de cada linha em Obs."},
- {id:"138-inst",date:"2026-12-10",tr:"B138",kind:"Instalação",title:"Montagem dos 27 vasos + adubação + semeadura",
+ {id:"138-inst",date:"2026-12-08",feita:1,tr:"B138",kind:"Instalação",title:"Montagem dos 27 vasos + adubação + semeadura (feita em 08/12)",
   gen:[{k:"cult",l:"Cultivar / lote de semente",type:"txt"},{k:"adub",l:"Adubação de base usada",type:"txt"}],
   fields:[{k:"ok",l:"Vaso montado, adubado e semeado (4 sementes)",type:"chk"}],
   how:"3 blocos × 9 vasos (~10 kg de solo, 12 L). Solo peneirado úmido, sem secar. Reservar ~5 kg de cada solo para repor furos de amostragem. Identificar cada vaso com T e B."},
@@ -836,10 +836,10 @@ const ATIV=[
  APL("136-apl-r1","2026-12-11","AG18","Aplicação foliar R1 (menores → maiores doses)",[2,3,4,5,6]),
  APL("137-apl3","2026-12-21","AG15","3ª aplicação AG15 / FortiFy® (R2/R3) – depois da coleta de folha",[2,3,4,5]),
  APL("143-apl1","2026-12-11","FOL","1ª aplicação foliar preventiva (0 DAA, 150 L/ha)",[2,3,4,5]),
- {id:"138-v0",date:"2026-12-21",tr:"B138",kind:"Coleta",title:"Coleta de solo V0 + aplicação do BioNexus (drench)",
+ {id:"138-v0",date:"2026-12-18",tr:"B138",kind:"Coleta",title:"Coleta de solo V0 + aplicação do BioNexus (drench) – 10 DAS",
   fields:[{k:"solo",l:"Solo V0 coletado (3 subamostras, 0–10 cm)",type:"chk"},{k:"apl",l:"Drench aplicado (50 mL; controles = água)",type:"chk"}],
   how:"Coletar ANTES de aplicar. Trado limpo com álcool 70% entre vasos; ~5 g em tubo estéril, gelo e freezer no mesmo dia. Aplicar controles → 37,5 g → 75 g, trocando provetas."},
- {id:"138-desb",date:"2026-12-22",tr:"B138",kind:"Manejo",title:"Desbaste para 2 plantas por vaso",fields:[{k:"ok",l:"Desbastado",type:"chk"}]},
+ {id:"138-desb",date:"2026-12-21",tr:"B138",kind:"Manejo",title:"Desbaste para 2 plantas por vaso",fields:[{k:"ok",l:"Desbastado",type:"chk"}]},
  // ---- R2/R3
  {id:"128-rgb-r2",date:"2026-12-18",tr:"KT",kind:"Avaliação",title:"Fotos de folha RGB 7 dias após a aplicação R1",fields:[RGB],how:"Substitui PhotosynQ/porômetro. Folha adulta do terço superior."},
  {id:"136-folha",date:"2026-12-18",tr:"AG18",kind:"Coleta",title:"Folha diagnóstica N, P e K (7 dias após a aplicação R1)",fields:[{k:"ok",l:"Folhas coletadas e identificadas",type:"chk"}],how:"Folha do terço superior (3º trifólio). Enviar ao laboratório no mesmo dia."},
@@ -874,19 +874,19 @@ const ATIV=[
   fields:[{k:"inc",l:"Folíolos com sintoma (de 10)",type:"num"},{k:"sev",l:"Severidade média",u:"%",type:"num"},{k:"doe",l:"Doença predominante",type:"sel",o:S.doenca},{k:"fito",l:"Fitotoxicidade",u:"%",type:"num",opt:1}],
   calc:[{l:"Incidência",u:"%",f:r=>r.inc==null?null:r.inc*10,d:0}]},
  APL("143-apl3","2027-01-08","FOL","3ª aplicação foliar (~28 DAA)",[2,3,4,5]),
- {id:"138-50das",date:"2027-01-29",tr:"B138",kind:"Avaliação",title:"Biometria 50 DAS – altura, trifólios e índice de verde",
+ {id:"138-50das",date:"2027-01-27",tr:"B138",kind:"Avaliação",title:"Biometria 50 DAS – altura, trifólios e índice de verde (mesmo dia da V40)",
   fields:[{k:"alt",l:"Altura – 2 plantas",u:"cm",type:"num",n:2},{k:"tri",l:"Nº de trifólios – 2 plantas",type:"num",n:2},RGB]},
  {id:"145-60dat",date:"2027-01-29",tr:"C145",kind:"Avaliação",title:"Biometria 60 DAT + amostragem foliar",
   fields:[{k:"perf",l:"Perfilhos por vaso",type:"num"},{k:"alt",l:"Altura do colmo principal",u:"cm",type:"num"},{k:"diam",l:"Diâmetro a 10 cm",u:"mm",type:"num"},{k:"fol",l:"Folha +1 coletada (terço médio)",type:"chk"}]},
  APL("145-fol2","2027-01-29","C145","2ª aplicação foliar",[2,3,4,8,9,10]),
- {id:"138-v40",date:"2027-02-01",tr:"B138",kind:"Coleta",title:"Coleta de solo V40 (metagenômica)",fields:[{k:"solo",l:"Solo V40 coletado (incl. rizosférico)",type:"chk"}]},
+ {id:"138-v40",date:"2027-01-27",tr:"B138",kind:"Coleta",title:"Coleta de solo V40 (metagenômica)",fields:[{k:"solo",l:"Solo V40 coletado (incl. rizosférico)",type:"chk"}]},
  {id:"143-final",date:"2027-01-22",tr:"FOL",kind:"Avaliação",title:"Avaliação final de doenças (~42 DAA)",
   fields:[{k:"inc",l:"Folíolos com sintoma (de 10)",type:"num"},{k:"sev",l:"Severidade média",u:"%",type:"num"},{k:"doe",l:"Doença predominante",type:"sel",o:S.doenca},{k:"fito",l:"Fitotoxicidade",u:"%",type:"num",opt:1}],
   calc:[{l:"Incidência",u:"%",f:r=>r.inc==null?null:r.inc*10,d:0}]},
  APL("145-fol3","2027-03-01","C145","3ª aplicação foliar (90 DAT)",[2,3,4,8,9,10]),
  COLH("KT"),COLH("AG18"),COLH("AG15"),COLH("FOL"),COLH("SOLO",[{k:"estf",l:"Estande final (2 linhas centrais)",type:"num",u:"pl"}]),COLH("NEM"),COLH("SOL"),
  {id:"134-solo",date:"2027-02-23",tr:"SOL",kind:"Coleta",title:"Solo por parcela pós-colheita (0–20 cm, P resina)",fields:[{k:"ok",l:"Amostra coletada",type:"chk"}]},
- {id:"138-colh",date:"2027-03-10",tr:"B138",kind:"Colheita",title:"Colheita (R9) + solo final",
+ {id:"138-colh",date:"2027-03-08",tr:"B138",kind:"Colheita",title:"Colheita (R9) + solo final",
   fields:[{k:"prod",l:"Grãos por vaso",u:"g",type:"num"},{k:"m100",l:"Massa de 100 grãos",u:"g",type:"num"},{k:"um",l:"Umidade",u:"%",type:"num",opt:1},{k:"solo",l:"Solo final coletado",type:"chk"}]},
  {id:"145-colh",date:"2027-04-29",tr:"C145",kind:"Colheita",title:"Colheita + amostragem foliar final (~150 DAT)",
   fields:[{k:"kg",l:"Massa fresca de colmos",u:"kg/vaso",type:"num"},{k:"fol",l:"Folha +1 coletada",type:"chk"}],
@@ -989,7 +989,8 @@ const rec=id=>ST.a[id]||(ST.a[id]={u:{},gen:{}});
 const allAtiv=()=>[...ATIV,...ST.extra];
 const ativ=id=>allAtiv().find(a=>a.id===id);
 const dataDe=a=>ST.a[a.id]?.date||a.date;
-const unitsDe=a=>{const T=TR[a.tr];let us=a.uset?T[a.uset]:T.units;if(T.lost)us=us.filter(u=>!T.lost.includes(u.id));if(a.only)us=us.filter(u=>a.only.includes(u.t));return us};
+const unitsDe=a=>{const T=TR[a.tr];let us=a.uset?T[a.uset]:T.units;if(T.lost)us=us.filter(u=>!T.lost.includes(u.id));if(a.only)us=us.filter(u=>a.only.includes(u.t));if(a.blocos)us=us.filter(u=>a.blocos.includes(u.r));return us};
+const fOk=(f,u)=>!f.blocos||f.blocos.includes(u.r);
 const trtNome=(T,u)=>T.trtG?(T.trtG[u.g]||T.trtG["*"])[u.t-1]:T.trt[u.t-1];
 
 // ---------- fotos (IndexedDB: blobs + meta)
@@ -1024,11 +1025,11 @@ const num=v=>{if(v==null||v==="")return null;const x=parseFloat(String(v).replac
 const mean=a=>{const v=a.filter(x=>x!=null&&x!=="");return v.length?v.reduce((s,x)=>s+ +x,0)/v.length:null};
 function flat(a,ur){const o={};for(const f of a.fields){if(f.type==="rgb")continue;const v=ur?.[f.k];o[f.k]=f.n>1?mean(v||[]):(f.type==="chk"?(v?1:0):(v===""||v==null?null:+v))}return o}
 function filled(f,v,aId,uId){if(f.type==="rgb")return phs(aId,uId).filter(p=>p.tag==="rgb").length>=(f.min||1);if(f.type==="chk")return !!v;if(f.n>1)return Array.isArray(v)&&v.length>=f.n&&v.slice(0,f.n).every(x=>x!==""&&x!=null);return v!==""&&v!=null}
-function uStatus(a,u){const ur=ST.a[a.id]?.u?.[u.id];const req=a.fields.filter(f=>!f.opt);
+function uStatus(a,u){const ur=ST.a[a.id]?.u?.[u.id];const req=a.fields.filter(f=>!f.opt&&fOk(f,u));
  if(!req.length)return (ur&&Object.keys(ur).some(k=>k!=="obs"&&ur[k]!==""&&ur[k]!=null))||phs(a.id,u.id).length?2:0;
  const n=req.filter(f=>filled(f,ur?.[f.k],a.id,u.id)).length;return n===req.length?2:(n||(ur&&Object.keys(ur).length)?1:0)}
 function prog(a){const us=unitsDe(a);let d=0;us.forEach(u=>{if(uStatus(a,u)===2)d++});return[d,us.length]}
-function estado(a){const r=ST.a[a.id];if(r?.done)return"feita";const d=dataDe(a),h=hoje();return d<h?"atrasada":d===h?"hoje":"futura"}
+function estado(a){const r=ST.a[a.id];if(r?.done||(a.feita&&r?.done!==false))return"feita";const d=dataDe(a),h=hoje();return d<h?"atrasada":d===h?"hoje":"futura"}
 
 // ---------- navegação
 let VIEW={tab:"ag",act:null,ui:0,mode:"um"};
@@ -1074,7 +1075,7 @@ function rAct(){const a=ativ(VIEW.act);if(!a){go({act:null});return}const T=TR[a
  VIEW.ui=Math.min(VIEW.ui,us.length-1);const u=us[VIEW.ui],ur=R.u[u.id]||{};const st=estado(a);
  const chkOnly=a.fields.every(f=>f.type==="chk");
  let h=`<div class="ahead"><button class="back" id="bBack">‹</button><div><span class="chip" style="--c:${T.cor}">RTP ${T.rtp}</span> <span class="kind">${a.kind}</span><div class="tt">${esc(a.title)}</div><div class="sub">${esc(T.local)} · ${esc(T.nome)}</div></div></div>
- <div class="row dates"><label>Data <input type="date" id="dData" value="${dataDe(a)}"></label><span class="sub">${d}/${n} prontas</span><button class="btn sm ${R.done?"":"ok"}" id="bDone">${R.done?"Reabrir":"✓ Concluir"}</button></div>
+ <div class="row dates"><label>Data <input type="date" id="dData" value="${dataDe(a)}"></label><span class="sub">${d}/${n} prontas</span><button class="btn sm ${st==="feita"?"":"ok"}" id="bDone">${st==="feita"?"Reabrir":"✓ Concluir"}</button></div>
  <div class="pb"><i style="width:${n?d/n*100:0}%"></i></div>
  ${a.how?`<details class="how"><summary>Como fazer</summary><p>${esc(a.how)}</p>${T.nota?`<p>${esc(T.nota)}</p>`:""}</details>`:""}
  ${a.gen?.length?`<details class="how" ${a.kind==="Aplicação"?"open":""}><summary>Dados gerais${a.kind==="Aplicação"?" da aplicação":""}</summary><div class="gen">${a.gen.map(f=>`<div class="fld"><label>${esc(f.l)}</label>${inputFor(f,R.gen[f.k]).replace('data-k=','data-g="1" data-k=')}</div>`).join("")}</div></details>`:""}
@@ -1091,7 +1092,7 @@ function rAct(){const a=ativ(VIEW.act);if(!a){go({act:null});return}const T=TR[a
  }else{
   h+=`<div class="ustrip">${us.map((x,i)=>`<button class="ud s${uStatus(a,x)} ${i===VIEW.ui?"cur":""}" data-i="${i}">${esc(x.lab.replace(/^(Feijão|Pimentão|Pepino|Alface) · /,"").replace(" · vaso ","V").replace(" · ",""))}</button>`).join("")}</div>
   <div id="gpsHint" class="gpshint" hidden></div><div class="ucard"><div class="uhead"><div><div class="ulab">${esc(u.lab)}</div><div class="sub">T${u.t} · ${esc(trtNome(T,u))}${T.rep==="R"?` · bloco ${u.r}`:""}</div></div><span class="cnt">${VIEW.ui+1}/${us.length}</span></div>
-  ${a.fields.map(f=>fieldHTML(a,f,ur,u)).join("")}${calcHTML(a,ur)}
+  ${a.fields.map(f=>fOk(f,u)?fieldHTML(a,f,ur,u):`<div class="fld"><label class="mut">${esc(f.l)}: não se aplica nesta parcela</label></div>`).join("")}${calcHTML(a,ur)}
   <div class="fld"><label>Obs.</label><input type="text" id="fObs" value="${esc(ur.obs||"")}" placeholder="anotação da parcela"></div>
   <div class="row"><button class="btn cam" data-tag="geral">📷 Foto geral</button></div><div id="thumbs" class="thumbs"></div>
   <div class="row nav"><button class="btn" id="bPrev">‹ Anterior</button><button class="btn" id="bPend">Próx. pendente</button><button class="btn or" id="bNext">Próxima ›</button></div></div>`;
@@ -1100,7 +1101,7 @@ function rAct(){const a=ativ(VIEW.act);if(!a){go({act:null});return}const T=TR[a
  $("main").innerHTML=h;
  $("bBack").onclick=()=>history.back();
  $("dData").onchange=e=>{R.date=e.target.value;save()};
- $("bDone").onclick=()=>{R.done=!R.done;R.doneAt=R.done?new Date().toISOString():null;save();if(R.done){toast(d<n?`Concluída com ${n-d} parcela(s) pendente(s)`:"Concluída ✓");history.back();if(navigator.onLine&&hasClaude())setTimeout(()=>enviar([a]),600)}else rAct()};
+ $("bDone").onclick=()=>{R.done=!(estado(a)==="feita");R.doneAt=R.done?new Date().toISOString():null;save();if(R.done){toast(d<n?`Concluída com ${n-d} parcela(s) pendente(s)`:"Concluída ✓");history.back();if(navigator.onLine&&hasClaude())setTimeout(()=>enviar([a]),600)}else rAct()};
  document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{VIEW.mode=b.dataset.m;rAct()});
  $("bExpA").onclick=()=>exportar([a]);$("bSync").onclick=()=>enviar([a]);
  if($("bDelA"))$("bDelA").onclick=armed($("bDelA"),async()=>{for(const ps of Object.values(PH[a.id]||{}))for(const p of ps)await idb.del(p.k);delete PH[a.id];delete ST.a[a.id];ST.extra=ST.extra.filter(x=>x.id!==a.id);save();history.back()});
